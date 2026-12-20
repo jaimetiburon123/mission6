@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Dark mode controlled by a class on <html> (the toggle arrives in step 4) */
+/* Dark mode controlled by a class on <html> (see ThemeToggle.tsx) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Design tokens, the same brand as the Mission 5 landing page */

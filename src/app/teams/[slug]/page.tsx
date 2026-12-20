@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PaidBadge from "@/components/PaidBadge";
 import Shirt from "@/components/Shirt";
+import TeamActions from "@/components/TeamActions";
 import { getTeam } from "@/lib/teams";
 
 // Always made when somebody asks for it: a team can be paid or deleted any time
@@ -68,6 +69,9 @@ export default async function TeamPage({ params }: Props) {
           </div>
         ))}
       </dl>
+
+      {/* The only client piece of this page */}
+      <TeamActions slug={team.slug} teamName={team.teamName} paid={team.paid} />
     </article>
   );
 }
