@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import PaidBadge from "@/components/PaidBadge";
 import Shirt from "@/components/Shirt";
 import TeamActions from "@/components/TeamActions";
-import { getTeam } from "@/lib/teams";
+import { fetchTeam } from "@/lib/api";
 
 // Always made when somebody asks for it: a team can be paid or deleted any time
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ type Props = { params: Promise<{ slug: string }> };
 // The title of the browser tab, different for every team
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const team = getTeam(slug);
+  const team = await fetchTeam(slug);
   if (!team) return { title: "Team not found" };
   return {
     title: team.teamName,
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // "/teams/los-cracks" — DYNAMIC ROUTE: one page that works for every team
 export default async function TeamPage({ params }: Props) {
   const { slug } = await params;
-  const team = getTeam(slug);
+  const team = await fetchTeam(slug);
   if (!team) notFound(); // stops here and shows not-found.tsx with a real 404
 
   const details = [

@@ -2,8 +2,9 @@
 
 import Message from "@/components/Message";
 
-// Shown if something breaks in /teams. retry() asks the server for the page again
-export default function TeamsError({ retry }: { error: unknown; retry: () => void }) {
+// Shown if something breaks in any page, for example if the API doesn't answer.
+// retry() asks the server for the page again
+export default function PageError({ retry }: { error: unknown; retry: () => void }) {
   return (
     <Message icon="🤕" title="Injury on the pitch" text="Something went wrong loading this page.">
       <button

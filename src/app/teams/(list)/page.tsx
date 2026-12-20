@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TeamCard from "@/components/TeamCard";
+import { fetchTeams } from "@/lib/api";
 import { LEAGUE_SIZE } from "@/lib/team-rules";
-import { getTeams } from "@/lib/teams";
 
 export const metadata: Metadata = {
   title: "Teams",
@@ -24,9 +24,7 @@ export default async function TeamsPage({ searchParams }: Props) {
   const { level } = await searchParams;
   const active = FILTERS.find((f) => f.level === level) ?? FILTERS[0]; // unknown filter = all
 
-  // Straight from the store: this code already runs on the server,
-  // so it doesn't need to go through our own API
-  const teams = getTeams();
+  const teams = await fetchTeams(); // on the server, from our own API
   const shown = active.level ? teams.filter((t) => t.level === active.level) : teams;
   const spots = LEAGUE_SIZE - teams.length;
 

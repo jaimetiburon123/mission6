@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ButtonLink from "@/components/ButtonLink";
 import Message from "@/components/Message";
 import RegisterForm from "@/components/RegisterForm";
+import { fetchTeams } from "@/lib/api";
 import { LEAGUE_SIZE } from "@/lib/team-rules";
-import { getTeams } from "@/lib/teams";
 
 export const metadata: Metadata = {
   title: "Register",
@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 // Always made when somebody asks for it: the spots left change
 export const dynamic = "force-dynamic";
 
-// "/register" — Server Component: it counts the teams on the server,
+// "/register" — Server Component: it asks the API for the teams on the server,
 // and only the form inside is a Client Component
-export default function RegisterPage() {
-  const spots = LEAGUE_SIZE - getTeams().length;
+export default async function RegisterPage() {
+  const spots = LEAGUE_SIZE - (await fetchTeams()).length;
 
   if (spots <= 0) {
     return (

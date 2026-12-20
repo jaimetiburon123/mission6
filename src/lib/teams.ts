@@ -1,6 +1,6 @@
 import { LEAGUE_SIZE, slugify, type NewTeam, type PublicTeam, type Team } from "./team-rules";
 
-// THE TEAMS. Only the server uses this file.
+// THE TEAMS. Only the API uses this file (the pages use lib/api.ts).
 // They are kept in memory: new teams disappear when the server restarts
 // (known limitation, a real league would use a database).
 const STARTING_TEAMS: Team[] = [
@@ -66,7 +66,7 @@ const STARTING_TEAMS: Team[] = [
   },
 ];
 
-// globalThis: one single list shared by the pages and the API. In a normal
+// globalThis: one single list shared by all the API routes. In a normal
 // variable, Next.js could create a fresh copy every time it reloads this file
 const store = globalThis as typeof globalThis & { leagueTeams?: Team[] };
 store.leagueTeams ??= [...STARTING_TEAMS];
