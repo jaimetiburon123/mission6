@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Dark mode controlled by a class on <html> (the toggle arrives in step 4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens, the same brand as the Mission 5 landing page */
+@theme {
+  --color-pitch-50: #effaf1;
+  --color-pitch-100: #d8f3dd;
+  --color-pitch-300: #86d499;
+  --color-pitch-500: #2f9a4f;
+  --color-pitch-600: #1d7a3b;
+  --color-pitch-700: #14632f;
+  --color-pitch-800: #0f4d25;
+  --color-pitch-900: #0b3d1e;
+  --color-pitch-950: #06230f;
+
+  --color-lime: #c6f135;
+  --color-lime-dark: #a3cc1c;
+  --color-chalk: #f5f7f2;
+
+  --spacing-gutter: 1.25rem;
+  --radius-card: 1.25rem;
+}
+
+/* Fonts come from next/font (layout.tsx) as CSS variables.
+   "inline" because the value is a variable set on <html> */
+@theme inline {
+  --font-display: var(--font-barlow), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* The striped "football pitch" background */
+@utility bg-pitch-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-pitch-700) 0 4rem,
+    var(--color-pitch-600) 4rem 8rem
+  );
+}
+
+@utility bg-pitch-stripes-night {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-pitch-900) 0 4rem,
+    var(--color-pitch-800) 4rem 8rem
+  );
+}
