@@ -50,6 +50,9 @@ export const newTeamSchema = z
   .refine((team) => team.level !== "competitive" || team.phone !== "", {
     error: "Competitive teams must give a phone number",
     path: ["phone"],
+    // Normally Zod skips this rule if another field is wrong, and the phone message
+    // only appeared later. "when" makes it run always (if a real object was sent)
+    when: ({ value }) => typeof value === "object" && value !== null,
   });
 
 // The only thing that can be changed in a team: paid or not
